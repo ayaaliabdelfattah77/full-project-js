@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>full project js</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Link Swiper's CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+  <body class="light">
+   <nav id="navbar" class="bg-[#f1ecce] backdrop-blur-md  shadow-lg fixed z-10 w-full" >
+    <div class="container mx-auto px-4 flex items-center justify-around" >
+
+      <!-- Logo -->
+      <a  href="/" class="text-3xl font-bold text-[#bcac00]" id="logos">E-<span class="text-[#5f5d43]" id="logo">SHOP</span></a>
+
+      <!-- Links -->
+      <ul class="hidden md:flex gap-4 text-[#5f5d43] font-md font-bold " >
+        <li><a href="#" class="hover:text-[#b5a81b] transation-colors duration-300">Home</a></li>
+        <li><a href="#" class="hover:text-[#b5a81b] transation-colors duration-300">Products</a></li>
+        <li><a href="#" class="hover:text-[#b5a81b] transation-colors duration-300">About</a></li>
+        <li><a href="#" class="hover:text-[#b5a81b] transation-colors duration-300">Contact</a></li>
+      </ul>
+
+      <!-- Search + Icons -->
+      <div class="hidden md:flex items-center space-x-4">
+     <div id="#inputsss" class="flex items-center  border-red-500 rounded-lg relative transition-colors duration-300 hover:border-gray-400 mt-2 mb-2">
+  <input 
+    type="text" 
+    placeholder="Search products..." 
+    id="search-input"
+    class="p-2 md:p-3  rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5f5d43] w-full pr-12 transition"
+  />
+  <button class="absolute right-3 text-[#5f5d43] hover:text-gray-500 transition-colors duration-300">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
+</div>
+
+
+        <!-- Icons -->
+        <div class="flex items-center space-x-3" >
+            <div id="username-display" class="text-gray-700 font-semibold"></div>
+
+          <div class="text-gray-500  hover:text-gray-800 transition cursor-pointer">
+         <a href="signin.html">
+            <i class="fa-solid fa-user" id="signIcon"></i>
+          </a>
+  
+          </div>
+ <div class="relative text-gray-600 hover:text-gray-800  transation cursor-pointer">
+          <a href="cart.html">
+             <i class="fa-solid fa-cart-shopping" id="icon"></i>
+            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1" id="cart-count">0</span>
+          </a> 
+  
+          </div>
+
+         
+          <div id="toggle" class="cursor-pointer text-gray-600 hover:text-gray-800">
+            <i class="fa-solid fa-moon" id="moon"></i>
+          </div>
+                   <button id="logout-btn" class="hidden text-white bg-red-300 px-3 py-1 rounded hover:bg-red-200">
+    <i class="fa-solid fa-right-from-bracket"></i>
+  </button>
+        </div>
+      </div>
+
+
+
+      <!-- changing Button -->
+      <button id="toggleBtn" class="md:hidden text-gray-600  hover:text-gray-800 focus:outline-none">
+  <i id="menuIcon" class="fa-solid fa-list text-[#bcac00] text-2xl"></i>
+</button>
+
+
+    </div>
+
+    <!-- side Menu -->
+    <div id="menu" class="hidden md:hidden bg-white shadow-md">
+      <ul class="flex flex-col p-4 space-y-3 text-[#5f5d43] font-medium">
+        <li><a href="#" class="">Home</a></li>
+        <li><a href="#" class="">Products</a></li>
+        <li><a href="#" class="">About</a></li>
+        <li><a href="#" class="">Contact</a></li>
+        <li>
+          <div class="flex items-center border rounded ">
+          <input type="text" placeholder="Search products..." class="p-4 focus:outline-none"/>
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+        </li>
+
+        <div class="flex items-center space-x-3" id="user-icon" >
+
+  <a href="signin.html" class="text-red-600 hover:text-gray-800 cursor-pointer">
+    <i class="fa-solid fa-user"></i>
+  </a>
+</div>
+
+          <div class="relative text-gray-600 hover:text-gray-800 cursor-pointer">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1">3</span>
+          </div>
+          <div id="themeToggle" class="cursor-pointer text-gray-600 hover:text-gray-800">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+        </div>
+      </ul>
+
+    
+
+
+  </nav>
+
+    <!-- Cart Content -->
+    <div class="container" id="cart-container">
+      <div class="cart-layouts">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div class="cart-headerss">
+            <div>Product</div>
+            <div>Price</div>
+            <div>Quantity</div>
+            <div>Delete</div>
+          </div>
+          <!-- empty div for display products -->
+          <div id="cart-items">
+          
+          </div>
+
+          <button onclick="clearAll()">clear All Item</button>
+        </div>
+
+
+        
+      <!-- side cart -->
+
+      <div class="side-cart">
+        
+        <h1>total order</h1>
+
+        <div id="totals" ></div>
+
+        <div class="discount-code">
+          <h3>Discount Code</h3>
+          <div class="discount-code">
+            <input type="text" placeholder="code..." />
+            <button>Apply</button>
+          </div>
+        </div>
+        <button class="checkout">check out</button>
+        <a href="/" class="shopping">go shopping</a>
+      </div>
+      </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="theme.js"></script>
+    <script src="cart.js"></script>
+  <script src="navBarValidate.js"></script>
+  </body>
+</html>

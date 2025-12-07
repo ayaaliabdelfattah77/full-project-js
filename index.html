@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Full Project js</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Link Swiper's CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+
+  <body class="light">
+    <!-- Navbar -->
+    <nav
+      id="navbar"
+      class="bg-[#f1ecce] backdrop-blur-md shadow-lg fixed z-10 w-full"
+    >
+      <div class="container mx-auto px-4 flex items-center justify-around">
+        <!-- Logo -->
+        <a href="#" class="text-3xl font-bold text-[#bcac00]" id="logos"
+          >E-<span class="text-[#5f5d43]" id="logo">SHOP</span></a
+        >
+
+        <!-- Links -->
+        <ul class="hidden md:flex gap-4 text-[#5f5d43] font-md font-bold">
+          <li>
+            <a
+              href="#"
+              class="hover:text-[#b5a81b] transation-colors duration-300"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              class="hover:text-[#b5a81b] transation-colors duration-300"
+              >Products</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              class="hover:text-[#b5a81b] transation-colors duration-300"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              class="hover:text-[#b5a81b] transation-colors duration-300"
+              >Contact</a
+            >
+          </li>
+        </ul>
+
+        <!-- Search + Icons -->
+        <div class="hidden md:flex items-center space-x-4">
+          <div
+            id="inputsss"
+            class="flex items-center border-red-500 rounded-lg relative transition-colors duration-300 hover:border-gray-400 mt-2 mb-2"
+          >
+            <input
+              type="text"
+              placeholder="Search products..."
+              id="search-input"
+              class="p-2 md:p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5f5d43] w-full pr-12 transition"
+            />
+            <button
+              id="nav-button"
+              class="absolute right-3 text-[#5f5d43] hover:text-gray-500 transition-colors duration-300"
+            >
+              <i id="icon" class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+
+          <!-- Icons -->
+          <div class="flex items-center space-x-3">
+            <div
+              id="username-display"
+              class="text-gray-700 font-semibold"
+            ></div>
+
+            <div
+              class="text-gray-500 hover:text-gray-800 transition cursor-pointer"
+            >
+              <a href="signin.html">
+                <i class="fa-solid fa-user" id="signIcon"></i>
+              </a>
+            </div>
+            <div
+              class="relative text-gray-600 hover:text-gray-800 transation cursor-pointer"
+            >
+              <a href="cart.html">
+                <i class="fa-solid fa-cart-shopping" id="icon"></i>
+                <span
+                  class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1"
+                  id="cart-count"
+                  >0</span
+                >
+              </a>
+            </div>
+
+            <div
+              id="toggle"
+              class="cursor-pointer text-gray-600 hover:text-gray-800"
+            >
+              <i class="fa-solid fa-moon" id="moon"></i>
+            </div>
+
+
+            <button
+              id="logout-btn"
+              class="hidden text-white bg-red-300 px-3 py-1 rounded hover:bg-red-200"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- changing Button -->
+        <button
+          id="toggleBtn"
+          class="md:hidden text-gray-600 hover:text-gray-800 focus:outline-none"
+        >
+          <i id="menuIcon" class="fa-solid fa-list text-[#bcac00] text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- side Menu -->
+      <div id="menu" class="hidden md:hidden bg-white shadow-md">
+        <ul class="flex flex-col p-4 space-y-3 text-[#5f5d43] font-medium">
+          <li><a href="#" class="">Home</a></li>
+          <li><a href="#" class="">Products</a></li>
+          <li><a href="#" class="">About</a></li>
+          <li><a href="#" class="">Contact</a></li>
+          <ul>
+          </ul>   
+            <div class="flex items-center relative">
+              <input type="text" placeholder="Search products..." class="p-4" />
+              <i class="fa-solid fa-magnifying-glass absolute right-[20px]"></i>
+            </div>
+          </li>
+
+   <div class="flex items-center space-x-3">
+            <div
+              id="username-display"
+              class="text-gray-700 font-semibold"
+            ></div>
+
+            <div
+              class="text-gray-500 hover:text-gray-800 transition cursor-pointer"
+            >
+              <a href="signin.html">
+                <i class="fa-solid fa-user" id="signIcon"></i>
+              </a>
+            </div>
+            <div
+              class="relative text-gray-600 hover:text-gray-800 transation cursor-pointer"
+            >
+              <a href="cart.html">
+                <i class="fa-solid fa-cart-shopping" id="icon"></i>
+                <span
+                  class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-1"
+                  id="cart-count2"
+                  >0</span
+                >
+              </a>
+            </div>
+
+      
+
+
+            <button
+              id="logout-btn"
+              class="hidden text-white bg-red-300 px-3 py-1 rounded hover:bg-red-200"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+          </div>
+        
+      </div>
+    </nav>
+
+    <!-- Welcome Model -->
+    <div class="welcome-modal" id="welcomeModal">
+      <div class="modal-content">
+        <button class="close-modal" id="closeModal">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <div class="modal-icon">
+          <i class="fas fa-glass-cheers"></i>
+        </div>
+
+        <h2 class="modal-title">اهلا وسهلاً بك 👋</h2>
+
+        <p class="modal-text">
+          نحن سعداء جداً بزيارتك لموقعنا. نأمل أن تجد ما تبحث عنه وأن تكون
+          تجربتك معنا ممتعة ومفيدة.
+        </p>
+
+        <div class="btn btn-primary" id="startExploring">
+          <a href="#"> <i class="fas fa-compass"></i> بدء الاستكشاف </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide h-[650px]"><img src="images/f1.png" /></div>
+        <div class="swiper-slide h-[650px]"><img src="images/f3.png" /></div>
+        <div class="swiper-slide h-[650px]"><img src="images/f4.png" /></div>
+        <div class="swiper-slide h-[650px]"><img src="images/f5.png" /></div>
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+      <div class="autoplay-progress">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="20"></circle>
+        </svg>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- // =========================marquee========================== -->
+    <div id="line1" class="mt-10">
+      <marquee behavior="scroll" direction="left" scrollamount="8">
+        <img
+          src="images/b1-removebg-preview.png"
+          width="200"
+          height="100px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b2-removebg-preview.png"
+          width="200"
+          height="300px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b3-removebg-preview.png"
+          width="200"
+          height="100px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b6-removebg-preview.png"
+          width="200"
+          height="100px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b8-removebg-preview.png"
+          width="200"
+          height="100px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b9-removebg-preview.png"
+          width="200"
+          height="100px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/Screenshot_2025-12-03_010051-removebg-preview.png"
+          width="400"
+          height="400px"
+          style="display: inline-block"
+        />
+        <img
+          src="images/b7-removebg-preview.png"
+          width="250"
+          height="150px"
+          style="display: inline-block"
+        />
+      </marquee>
+    </div>
+
+    <!-- ============================================Main content==================================================== -->
+
+    <div>
+      <h1
+        class="text-5xl font-bold text-[#59552e] text-center mt-5"
+        id="products-title"
+      >
+        products
+      </h1>
+      <div class="bg-[#59552e] w-[160px] h-[2px] mt-2 mx-auto" id="line1"></div>
+
+      <!-- filters and sorts -->
+      <div class="container mx-auto px-40">
+        <div class="select-filter flex mt-2 gap-2 ">
+          <select
+            class="bg-[#5f5d43] text-[white] p-2 rounded-lg"
+            id="category-filter"
+          >
+            <option value="all">All Categories</option>
+            <option value="smartphones">smartphones</option>
+            <option value="laptops">laptops</option>
+            <option value="fragrances">fragrances</option>
+            <option value="skincare">skincare</option>
+            <option value="groceries">groceries</option>
+            <option value="home-decoration">home-decoration</option>
+            <option value="furniture">furniture</option>
+            <option value="tops">tops</option>
+            <option value="womens-dresses">womens-dresses</option>
+            <option value="womens-shoes">womens-shoes</option>
+            <option value="mens-shirts">mens-shirts</option>
+            <option value="mens-shoes">mens-shoes</option>
+            <option value="mens-watches">mens-watches</option>
+            <option value="womens-watches">womens-watches</option>
+            <option value="womens-bags">womens-bags</option>
+            <option value="womens-jewellery">womens-jewellery</option>
+            <option value="sunglasses">sunglasses</option>
+            <option value="automotive">automotive</option>
+            <option value="motorcycle">motorcycle</option>
+            <option value="lighting">lighting</option>
+          </select>
+
+          <select
+            class="bg-[#5f5d43] text-[white] p-2 rounded-lg"
+            id="sort-filter"
+          >
+            <option value="featured">Sort by: Featured</option>
+            <option value="price-asc" class="">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Rating: High to Low</option>
+          </select>
+        </div>
+      </div>
+      <span class="loader" id="spinner"></span>
+
+      <div
+        id="products-container"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 p-4 sm:px-8 lg:px-12 mt-10"
+      ></div>
+    </div>
+
+    <!-- ======================footer================================================= -->
+
+    <footer class="bg-[#49451d] text-[#bcac00] px-10 py-10 mt-10" id="footer">
+      <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- About Section  -->
+        <div>
+          <h2 class="text-xl font-bold mb-4 text-white">About Us</h2>
+          <p class="text-md" id="p-text">
+            We are committed to delivering high-quality solutions and services
+            to meet your needs. Our mission is to empower your digital presence.
+          </p>
+        </div>
+        <!-- Links Section  -->
+        <div class="quick">
+          <h2 class="text-xl font-bold mb-4 text-white">Quick Links</h2>
+          <ul class="space-y-2 text-md">
+            <li>
+              <a href="/" class="hover:text-[#f28271]"> Home </a>
+            </li>
+            <li>
+              <a href="/about" class="hover:text-[#f28271]"> About </a>
+            </li>
+
+            <li>
+              <a href="/contact" class="hover:text-[#f28271]"> Contact </a>
+            </li>
+          </ul>
+        </div>
+
+        <!--  Contact Section  -->
+        <div class="contact">
+          <h2 class="text-xl font-bold mb-4 text-white">Contact Us</h2>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-center gap-2 link">
+              <div FaLocationDot class="text-lg text-[#bcac00]" />
+              <span> 123 Street Name, City, Country </span>
+            </li>
+            <li class="flex items-center gap-2">
+              <FaPhone class="text-lg text-[#bcac00] link" />
+              <span> +123 456 7890 </span>
+            </li>
+            <li class="flex items-center gap-2">
+              <FaEnvelope class="text-lg text-[#bcac00] link" />
+              <span> support@example.com </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Social Media and Copyright  -->
+      <div class="mt-10 border-t border-white pt-6 social-media">
+        <div
+          class="container mx-auto flex flex-col md:flex-row justify-between items-center"
+        >
+          <div class="flex space-x-4">
+            <a
+              href="https://facebook.com"
+              class="hover:text-[#c9707f] transition duration-500 text-lg text-[#e85c6d]"
+            >
+              <i class="fa-brands fa-facebook"></i>
+            </a>
+            <a
+              href="https://twitter.com"
+              class="hover:text-[#c9707f] transition duration-500 text-lg text-[#e85c6d]"
+            >
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a
+              href="https://instagram.com"
+              class="hover:text-[#c9707f] transition duration-500 text-lg text-[#e85c6d]"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a
+              href="https://linkedin.com"
+              class="hover:text-[#c9707f] transition duration-500 text-lg text-[#e85c6d]"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+          <p class="text-lg mt-4 md:mt-0 text-[#e53b8d]">
+            &copy; 2025 Aya Ali. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+      const progressCircle = document.querySelector(".autoplay-progress svg");
+      const progressContent = document.querySelector(".autoplay-progress span");
+      var swiper = new Swiper(".mySwiper", {
+        spaceBetween: 30,
+        centeredSlides: true,
+        autoplay: {
+          delay: 2500,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        on: {
+          autoplayTimeLeft(s, time, progress) {
+            progressCircle.style.setProperty("--progress", 1 - progress);
+            progressContent.textContent = `${Math.ceil(time / 1000)}s`;
+          },
+        },
+      });
+    </script>
+    <script src="theme.js"></script>
+    <script src="main.js"></script>
+    <script src="navBarValidate.js"></script>
+  </body>
+</html>

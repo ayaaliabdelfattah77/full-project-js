@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="all-div">
+      <form onsubmit="return signUpForm(event)" id="signin">
+        <div class="form-group">
+          <label for="signin-name">User Name</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-user"></i>
+            <input
+              type="text"
+              id="signin-name"
+              placeholder="Enter your userName"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signin-email">Email Address</label>
+          <div class="input-icon">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="signin-email"
+              placeholder="Enter your email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signin-password">Password</label>
+          <div class="input-icon">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="signin-password"
+              placeholder="Enter your password"
+            />
+            <i
+              class="fas fa-eye password-toggle"
+              data-target="signin-password"
+            ></i>
+          </div>
+        </div>
+
+        <div class="sign">
+          <button type="submit" id="sign-btn">SignUp</button>
+        </div>
+
+        <div class="social-media">
+          <a href="https://google.com" class="social-btn">
+            <i class="fa-brands fa-google"></i>
+          </a>
+
+          <a href="https://facebook.com" class="social-btn">
+            <i class="fa-brands fa-facebook"></i>
+          </a>
+          <a href="https://linkedin.com" class="social-btn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+        </div>
+
+        <div class="auth-footer">
+          <p class="ppp">Already a user ?</p>
+          <a href="signin.html" class="switch-to-signup">Sign In</a>
+        </div>
+      </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="theme.js"></script>
+
+    <script src="signup.js"></script>
+  </body>
+</html>
